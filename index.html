@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>99 Mall</title>
+<p class="tagline">
+  Har Item Only 99 Rupees
+</p>
+<style>
+body{
+  font-family: Arial;
+  background:#f5f5f5;
+}
+
+h3{
+ text-align:center;
+}
+
+.search{
+    width:300px;
+    padding:10px;
+    margin:20px auto;
+    display:block;
+    border-radius:10px;
+}
+
+.tagline{
+    text-align:center;
+}
+
+p{
+  
+  text-align:center;
+}
+.product{
+  background:white;
+  width:250px;
+  padding:20px; margin:20px; 
+  display:inline-block;
+  border-radius:20px;
+  box-shadow:0 0 10px #ccc;
+}
+.product img{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+}
+h1{
+  text-align:center;
+  color:red;
+}
+
+.product{
+  background:white;
+  width:250px;
+  padding:20px;
+  display:inline-block;
+  border-radius:10px;
+}
+
+button{
+  background:blue;
+  color:white;
+  padding:10px;
+}
+
+.categories{
+    text-align:center;
+    margin:20px;
+}
+
+.categories button{
+    padding:10px 20px;
+    margin:5px;
+    border-radius:20px;
+}
+.rating{
+    color:orange;
+}
+
+.cart{
+    background:white;
+    padding:10px;
+    width:150px;
+    text-align:center;
+    margin:20px auto;
+    border-radius:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>99 Mall</h1>
+<h3>Top Selling Produt</h3> 
+<input type="text" id="search"placeholder="Search product..." class="search">
+
+<div class="categories">
+<div class="cart">
+🛒 My Cart:<span id="cartCount">0</span>
+<p id="cartItems"></p>
+</div>  
+<button onclick="removeCart()">Remove Last Item</button>
+
+
+<button>Home</button>
+<button>Toys</button>
+<button>Beauty</button>
+<button>Bottle</button>
+</div>
+
+
+
+<div class="product">
+  <img src="images/water bottle.jpg" width="150">
+<h2>Water Bottle</h2>
+<p>Price: ₹99</p>
+<p>Quality product at best price</p>
+<p class="rating">⭐⭐⭐⭐⭐</p>
+<a href="https://wa.me/7706042502">
+<button>Order Now</button>
+</a>
+<button onclick="addCart('Water Bottle')">Add Cart</button>
+</div>
+
+<div class="product">
+  <img src="images/kitchen.jpg" width="150">
+<h2>Home items</h2>
+<p>Price: ₹99</p>
+<p>Quality product at best price</p>
+<p class="rating">⭐⭐⭐⭐⭐</p>
+<a href="https://wa.me/7706042502">
+<button>Order Now</button>
+</a>
+<button onclick="addCart('Home items')">Add Cart</button>
+</div>
+<div class="product">
+
+<img src="images/toys.jpg" width="150">
+
+<h2>Toy</h2>
+
+<p>Price: ₹99</p>
+<p>Quality product at best price</p>
+<p class="rating">⭐⭐⭐⭐⭐</p>
+<a href="https://wa.me/7706042502">
+<button>Order Now</button>
+</a>
+<button onclick="addCart('Toy')">Add Cart</button>
+</div>
+<div class="product">
+
+<img src="images/makeup kit.jpg">
+
+<h2>Beauty</h2>
+
+<p>Price: ₹99</p>
+<p>Quality product at best price</p>
+<p class="rating">⭐⭐⭐⭐⭐</p>
+<a href="https://wa.me/7706042502">
+<button>Order Now</button>
+</a>
+ <button onclick="addCart('Beauty')">Add Cart</button> 
+</div>
+<h2>Contact Us</h2>
+<p>WhatsApp: 7706042502</p>
+<p>Address: khamhariya chauraha,Jagdeeshpur Basti UP</p>
+
+<script>
+
+let search = document.getElementById("search");
+
+search.addEventListener("keyup", function(){
+
+let value = search.value.toLowerCase();
+
+let products = document.querySelectorAll(".product");
+
+products.forEach(function(product){
+
+let name = product.innerText.toLowerCase();
+
+if(name.includes(value)){
+product.style.display="inline-block";
+}
+else{
+product.style.display="none";
+}
+
+});
+
+});
+
+
+
+function removeCart(){
+
+if(count > 0){
+
+count--;
+items.pop();
+
+total = total - 99;
+
+document.getElementById("cartCount").innerHTML = count;
+
+document.getElementById("cartItems").innerHTML =
+items.join("<br>") + "<br><b>Total: ₹" + total + "</b>";
+
+}
+
+}
+</script>
+
+<script>
+let count = 0;
+let items = [];
+let total = 0;
+
+function addCart(product){
+
+count++;
+items.push(product);
+total = total + 99;
+
+document.getElementById("cartCount").innerHTML = count;
+
+alert(product + " cart me add ho gaya");
+document.getElementById("cartItems").innerHTML=items.join("<br>") + "<br><b>Total: ₹" + total +"</b>";
+
+}
+
+
+
+</script>
+
+</body>
+</html>
