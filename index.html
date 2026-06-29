@@ -86,6 +86,54 @@ button{
     border-radius:20px;
 }
 
+@media(max-width:600px){
+
+.product{
+    width:90%;
+    display:block;
+    margin:20px auto;
+}
+
+.product img{
+    width:180px;
+    height:180px;
+}
+
+.search{
+    width:85%;
+}
+
+.categories button{
+    margin:5px;
+}
+
+.cart{
+    width:80%;
+}
+
+
+
+.order{
+    background:white;
+    width:300px;
+    margin:30px auto;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    display:block;
+}
+
+.order input{
+    display:block;
+    width:90%;
+    padding:10px;
+    margin:10px auto;
+}
+
+.order button{
+    padding:10px 20px;
+}
+
 </style>
 
 </head>
@@ -100,8 +148,14 @@ button{
 <div class="cart">
 🛒 My Cart:<span id="cartCount">0</span>
 <p id="cartItems"></p>
-</div>  
+</div> 
+
+
+
 <button onclick="removeCart()">Remove Last Item</button>
+
+
+
 
 
 <button>Home</button>
@@ -113,8 +167,8 @@ button{
 
 
 <div class="product">
-  <img src="images/water bottle.jpg" width="150">
-<h2>Water Bottle</h2>
+  <img src="images/waterBottle.jpg" width="150">
+<h2>water bottle</h2>
 <p>Price: ₹99</p>
 <p>Quality product at best price</p>
 <p class="rating">⭐⭐⭐⭐⭐</p>
@@ -163,6 +217,23 @@ button{
 </a>
  <button onclick="addCart('Beauty')">Add Cart</button> 
 </div>
+
+<div class="order">
+
+<h2>Place Your Order</h2>
+
+<input type="text" placeholder="Your Name">
+
+<input type="text" placeholder="Address">
+
+<input type="text" placeholder="Mobile Number">
+
+<button onclick="orderWhatsApp()">Place Order</button>
+
+</div>
+
+
+
 <h2>Contact Us</h2>
 <p>WhatsApp: 7706042502</p>
 <p>Address: khamhariya chauraha,Jagdeeshpur Basti UP</p>
@@ -231,7 +302,19 @@ document.getElementById("cartItems").innerHTML=items.join("<br>") + "<br><b>Tota
 
 }
 
+function orderWhatsApp(){
 
+let name = document.querySelectorAll("input")[0].value;
+let address = document.querySelectorAll("input")[1].value;
+let mobile = document.querySelectorAll("input")[2].value;
+
+let msg = "New Order%0AName: "+name+
+"%0AAddress: "+address+
+"%0AMobile: "+mobile;
+
+window.open("https://wa.me/917706042502?text="+msg);
+
+}
 
 </script>
 
